@@ -1,0 +1,133 @@
+{
+    "Job": {
+        "Name": "disney-accounts-etl",
+        "JobMode": "VISUAL",
+        "JobRunQueuingEnabled": false,
+        "Description": "",
+        "Role": "arn:aws:iam::123456789012:role/AWSGlueServiceRole-Disney",
+        "CreatedOn": "2026-11-18T21:15:29.861000+00:00",
+        "LastModifiedOn": "2026-11-18T21:43:54.669000+00:00",
+        "ExecutionProperty": {
+            "MaxConcurrentRuns": 1
+        },
+        "Command": {
+            "Name": "glueetl",
+            "ScriptLocation": "s3://aws-glue-assets-123456789012-eu-central-1/scripts/disney-accounts-etl.py",
+            "PythonVersion": "3"
+        },
+        "DefaultArguments": {
+            "--enable-metrics": "",
+            "--enable-spark-ui": "true",
+            "--extra-py-files": "s3://aws-glue-studio-transforms-560373232017-prod-eu-central-1/gs_common.py,s3://aws-glue-studio-transforms-560373232017-prod-eu-central-1/gs_flatten.py",
+            "--spark-event-logs-path": "s3://aws-glue-assets-123456789012-eu-central-1/sparkHistoryLogs/",
+            "--enable-job-insights": "true",
+            "--enable-observability-metrics": "true",
+            "--conf": "spark.eventLog.rolling.enabled=true --conf spark.sql.catalog.glue_catalog.glue.skip-name-validation=true",
+            "--enable-glue-datacatalog": "",
+            "--enable-continuous-cloudwatch-log": "true",
+            "--job-bookmark-option": "job-bookmark-disable",
+            "--job-language": "python",
+            "--TempDir": "s3://aws-glue-assets-123456789012-eu-central-1/temporary/"
+        },
+        "MaxRetries": 0,
+        "AllocatedCapacity": 2,
+        "Timeout": 5,
+        "MaxCapacity": 2.0,
+        "WorkerType": "G.1X",
+        "NumberOfWorkers": 2,
+        "GlueVersion": "4.0",
+        "CodeGenConfigurationNodes": {
+            "node-1795037005221": {
+                "DynamicTransform": {
+                    "Name": "Flatten",
+                    "TransformName": "gs_flatten",
+                    "Inputs": [
+                        "node-1795036644689"
+                    ],
+                    "Parameters": [],
+                    "FunctionName": "gs_flatten",
+                    "Path": "s3://aws-glue-studio-transforms-560373232017-prod-eu-central-1/gs_flatten.py",
+                    "Version": "1.0.0"
+                }
+            },
+            "node-1795037515261": {
+                "S3GlueParquetTarget": {
+                    "Name": "Amazon S3",
+                    "Inputs": [
+                        "node-1795037013485"
+                    ],
+                    "PartitionKeys": [],
+                    "Path": "s3://disney-projekt-aws-damian-alicja/etl-output/accounts_active/",
+                    "Compression": "snappy",
+                    "NumberTargetPartitions": "0",
+                    "SchemaChangePolicy": {
+                        "EnableUpdateCatalog": false,
+                        "UpdateBehavior": "UPDATE_IN_DATABASE"
+                    },
+                    "AutoDataQuality": {
+                        "IsEnabled": true,
+                        "EvaluationContext": "EvaluateDataQuality_node1795036250265"
+                    }
+                }
+            },
+            "node-1795036644689": {
+                "S3JsonSource": {
+                    "Name": "Amazon S3",
+                    "Paths": [
+                        "s3://disney-projekt-aws-damian-alicja/AWSDynamoDB/01795033979997-9c57ded7/data/"
+                    ],
+                    "Exclusions": [],
+                    "Recurse": true,
+                    "AdditionalOptions": {
+                        "EnableSamplePath": false,
+                        "SamplePath": "s3://disney-projekt-aws-damian-alicja/AWSDynamoDB/01795033979997-9c57ded7/data/x3enndaqgq4c7oqnkvdgfmhdhy.json.gz"
+                    },
+                    "JsonPath": "",
+                    "Multiline": false,
+                    "OutputSchemas": [
+                        {
+                            "Columns": [
+                                {
+                                    "Name": "item",
+                                    "Type": "struct<accountid:struct<s:string>,fullname:struct<s:string>,status:struct<s:string>,country:struct<s:string>,email:struct<s:string>,createdat:struct<s:string>>"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            "node-1795037013485": {
+                "Filter": {
+                    "Name": "Filter",
+                    "Inputs": [
+                        "node-1795037005221"
+                    ],
+                    "LogicalOperator": "AND",
+                    "Filters": [
+                        {
+                            "Operation": "REGEX",
+                            "Negated": false,
+                            "Values": [
+                                {
+                                    "Type": "CONSTANT",
+                                    "Value": [
+                                        "ACTIVE"
+                                    ]
+                                },
+                                {
+                                    "Type": "COLUMNEXTRACTED",
+                                    "Value": [
+                                        "item",
+                                        "status",
+                                        "s"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        "ExecutionClass": "STANDARD"
+    }
+}

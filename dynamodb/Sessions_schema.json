@@ -1,0 +1,99 @@
+{
+    "Table": {
+        "AttributeDefinitions": [
+            {
+                "AttributeName": "AccountID",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "ProfileID",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "SessionID",
+                "AttributeType": "S"
+            }
+        ],
+        "TableName": "Sessions",
+        "KeySchema": [
+            {
+                "AttributeName": "SessionID",
+                "KeyType": "HASH"
+            }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-11-17T16:28:05.602000+00:00",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 1,
+            "WriteCapacityUnits": 1
+        },
+        "TableSizeBytes": 22619,
+        "ItemCount": 150,
+        "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Sessions",
+        "TableId": "4e8eb653-777e-4625-9f76-aea9b0e03675",
+        "GlobalSecondaryIndexes": [
+            {
+                "IndexName": "GSI_ByProfile",
+                "KeySchema": [
+                    {
+                        "AttributeName": "ProfileID",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "Projection": {
+                    "ProjectionType": "ALL"
+                },
+                "IndexStatus": "ACTIVE",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 1,
+                    "WriteCapacityUnits": 1
+                },
+                "IndexSizeBytes": 22619,
+                "ItemCount": 150,
+                "IndexArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Sessions/index/GSI_ByProfile",
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 1,
+                    "WriteUnitsPerSecond": 1,
+                    "Status": "ACTIVE"
+                }
+            },
+            {
+                "IndexName": "GSI_ByAccount",
+                "KeySchema": [
+                    {
+                        "AttributeName": "AccountID",
+                        "KeyType": "HASH"
+                    }
+                ],
+                "Projection": {
+                    "ProjectionType": "ALL"
+                },
+                "IndexStatus": "ACTIVE",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 1,
+                    "WriteCapacityUnits": 1
+                },
+                "IndexSizeBytes": 22619,
+                "ItemCount": 150,
+                "IndexArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Sessions/index/GSI_ByAccount",
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 1,
+                    "WriteUnitsPerSecond": 1,
+                    "Status": "ACTIVE"
+                }
+            }
+        ],
+        "TableClassSummary": {
+            "TableClass": "STANDARD"
+        },
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+            "ReadUnitsPerSecond": 1,
+            "WriteUnitsPerSecond": 1,
+            "Status": "ACTIVE"
+        }
+    }
+}
