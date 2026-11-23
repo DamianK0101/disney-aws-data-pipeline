@@ -1,0 +1,81 @@
+{
+    "Table": {
+        "AttributeDefinitions": [
+            {
+                "AttributeName": "ContentID",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "ProfileID",
+                "AttributeType": "S"
+            },
+            {
+                "AttributeName": "UpdatedAt",
+                "AttributeType": "S"
+            }
+        ],
+        "TableName": "MyList",
+        "KeySchema": [
+            {
+                "AttributeName": "ProfileID",
+                "KeyType": "HASH"
+            },
+            {
+                "AttributeName": "ContentID",
+                "KeyType": "RANGE"
+            }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-11-17T16:30:23.185000+00:00",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 1,
+            "WriteCapacityUnits": 1
+        },
+        "TableSizeBytes": 22175,
+        "ItemCount": 200,
+        "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/MyList",
+        "TableId": "eee6b601-da91-45b3-8c3f-94b59be8f233",
+        "GlobalSecondaryIndexes": [
+            {
+                "IndexName": "GSI_LastUpdated",
+                "KeySchema": [
+                    {
+                        "AttributeName": "ProfileID",
+                        "KeyType": "HASH"
+                    },
+                    {
+                        "AttributeName": "UpdatedAt",
+                        "KeyType": "RANGE"
+                    }
+                ],
+                "Projection": {
+                    "ProjectionType": "ALL"
+                },
+                "IndexStatus": "ACTIVE",
+                "ProvisionedThroughput": {
+                    "NumberOfDecreasesToday": 0,
+                    "ReadCapacityUnits": 1,
+                    "WriteCapacityUnits": 1
+                },
+                "IndexSizeBytes": 22175,
+                "ItemCount": 200,
+                "IndexArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/MyList/index/GSI_LastUpdated",
+                "WarmThroughput": {
+                    "ReadUnitsPerSecond": 1,
+                    "WriteUnitsPerSecond": 1,
+                    "Status": "ACTIVE"
+                }
+            }
+        ],
+        "TableClassSummary": {
+            "TableClass": "STANDARD"
+        },
+        "DeletionProtectionEnabled": false,
+        "WarmThroughput": {
+            "ReadUnitsPerSecond": 1,
+            "WriteUnitsPerSecond": 1,
+            "Status": "ACTIVE"
+        }
+    }
+}
