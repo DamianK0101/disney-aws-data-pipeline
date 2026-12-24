@@ -1,0 +1,7 @@
+Backup pelny:
+
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text) && aws dynamodb list-backups --region eu-central-1 | sed "s/$ACCOUNT_ID/123456789012/g" > ~/backups_full.json && ls -lh ~/backups_full.json
+
+Backup przyrostowy:
+
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text) && { printf '{"continuousBackups":{\n'; first=true; for t in Accounts Profiles Sessions PlaybackEvents MyList; do $first || printf ',\n'; first=false; printf '"%s": ' "$t"; aws dynamodb describe-continuous-backups --table-name "$t" --region eu-central-1 --output json; done; printf '\n}}\n'; } | sed "s/$ACCOUNT_ID/123456789012/g" > ~/backups_pitr.json && ls -lh ~/backups_pitr.json

@@ -1,0 +1,59 @@
+{
+    "BackupSummaries": [
+        {
+            "TableName": "Accounts",
+            "TableId": "c2447a61-45ca-4310-b8f0-e146e0af3fc0",
+            "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Accounts",
+            "BackupArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Accounts/backup/01795033396691-6d12b213",
+            "BackupName": "Accounts-full-backup",
+            "BackupCreationDateTime": "2026-11-18T20:23:16.691000+00:00",
+            "BackupStatus": "AVAILABLE",
+            "BackupType": "USER",
+            "BackupSizeBytes": 0
+        },
+        {
+            "TableName": "MyList",
+            "TableId": "eee6b601-da91-45b3-8c3f-94b59be8f233",
+            "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/MyList",
+            "BackupArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/MyList/backup/01795033462864-9e8ba116",
+            "BackupName": "MyList-full-backup",
+            "BackupCreationDateTime": "2026-11-18T20:24:22.864000+00:00",
+            "BackupStatus": "AVAILABLE",
+            "BackupType": "USER",
+            "BackupSizeBytes": 0
+        },
+        {
+            "TableName": "PlaybackEvents",
+            "TableId": "8042b523-0022-4e49-99de-93127b2de3d1",
+            "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/PlaybackEvents",
+            "BackupArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/PlaybackEvents/backup/01795033497062-1c66d643",
+            "BackupName": "PlaybackEvents-full-backup",
+            "BackupCreationDateTime": "2026-11-18T20:24:57.062000+00:00",
+            "BackupStatus": "AVAILABLE",
+            "BackupType": "USER",
+            "BackupSizeBytes": 0
+        },
+        {
+            "TableName": "Profiles",
+            "TableId": "27b1a194-5594-497a-9e09-77ecb35a8d79",
+            "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Profiles",
+            "BackupArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Profiles/backup/01795033537994-7c9d6161",
+            "BackupName": "Profiles-full-backup",
+            "BackupCreationDateTime": "2026-11-18T20:25:37.994000+00:00",
+            "BackupStatus": "AVAILABLE",
+            "BackupType": "USER",
+            "BackupSizeBytes": 0
+        },
+        {
+            "TableName": "Sessions",
+            "TableId": "4e8eb653-777e-4625-9f76-aea9b0e03675",
+            "TableArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Sessions",
+            "BackupArn": "arn:aws:dynamodb:eu-central-1:123456789012:table/Sessions/backup/01795033555742-df54edf0",
+            "BackupName": "Sessions-full-backup",
+            "BackupCreationDateTime": "2026-11-18T20:25:55.742000+00:00",
+            "BackupStatus": "AVAILABLE",
+            "BackupType": "USER",
+            "BackupSizeBytes": 0
+        }
+    ]
+}

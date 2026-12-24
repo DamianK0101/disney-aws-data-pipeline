@@ -1,0 +1,62 @@
+{"continuousBackups":{
+"Accounts": {
+    "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+            "PointInTimeRecoveryStatus": "ENABLED",
+            "RecoveryPeriodInDays": 35,
+            "EarliestRestorableDateTime": "2026-11-19T12:27:24.061000+00:00",
+            "LatestRestorableDateTime": "2026-12-24T12:22:24.061000+00:00"
+        }
+    }
+}
+,
+"Profiles": {
+    "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+            "PointInTimeRecoveryStatus": "ENABLED",
+            "RecoveryPeriodInDays": 35,
+            "EarliestRestorableDateTime": "2026-11-19T12:27:24.699000+00:00",
+            "LatestRestorableDateTime": "2026-12-24T12:22:24.699000+00:00"
+        }
+    }
+}
+,
+"Sessions": {
+    "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+            "PointInTimeRecoveryStatus": "ENABLED",
+            "RecoveryPeriodInDays": 35,
+            "EarliestRestorableDateTime": "2026-11-19T12:27:25.448000+00:00",
+            "LatestRestorableDateTime": "2026-12-24T12:22:25.448000+00:00"
+        }
+    }
+}
+,
+"PlaybackEvents": {
+    "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+            "PointInTimeRecoveryStatus": "ENABLED",
+            "RecoveryPeriodInDays": 35,
+            "EarliestRestorableDateTime": "2026-11-19T12:27:26.092000+00:00",
+            "LatestRestorableDateTime": "2026-12-24T12:22:26.092000+00:00"
+        }
+    }
+}
+,
+"MyList": {
+    "ContinuousBackupsDescription": {
+        "ContinuousBackupsStatus": "ENABLED",
+        "PointInTimeRecoveryDescription": {
+            "PointInTimeRecoveryStatus": "ENABLED",
+            "RecoveryPeriodInDays": 35,
+            "EarliestRestorableDateTime": "2026-11-19T12:27:26.769000+00:00",
+            "LatestRestorableDateTime": "2026-12-24T12:22:26.769000+00:00"
+        }
+    }
+}
+
+}}
