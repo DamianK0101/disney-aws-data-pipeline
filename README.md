@@ -1,6 +1,6 @@
 # Disney+ Style User Data & Billing Pipeline (AWS + Power BI)
 
-Kompletny potok przetwarzania i analizy danych w chmurze AWS, łączący transakcyjną bazę NoSQL (Amazon DynamoDB) z zewnętrznymi danymi rozliczeniowymi (Excel), przetwarzaniem wsadowym ETL (AWS Glue), bezserwerową analityką SQL (Amazon Athena) oraz wizualizacją BI (Microsoft Power BI).
+Kompletny pipeline przetwarzania i analizy danych w chmurze AWS. Dane transakcyjne z bazy NoSQL (Amazon DynamoDB) są łączone z zewnętrznymi danymi rozliczeniowymi z Excela i przetwarzane wsadowo w AWS Glue (ETL). Następnie są wykorzystywane w bezserwerowej analityce SQL (Amazon Athena) i wizualizacji BI (Microsoft Power BI).
 
 ## Architektura rozwiązania
 
